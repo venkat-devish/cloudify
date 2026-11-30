@@ -258,6 +258,20 @@ export default function WorkflowWizard() {
               </a>
             ) : null}
           </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
+            <div>
+              <p className="text-sm font-semibold text-emerald-950">See it running</p>
+              <p className="mt-1 text-sm text-emerald-900">
+                Watch live health, throughput and incidents for this architecture on the same diagram.
+              </p>
+            </div>
+            <Link
+              href={`/observe?sessionId=${sessionId}`}
+              className="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+            >
+              Watch it live →
+            </Link>
+          </div>
         </section>
       )}
 

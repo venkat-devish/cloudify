@@ -62,3 +62,11 @@ export function IconBilling({ className = "h-[22px] w-[22px]" }: IconProps) {
     </svg>
   );
 }
+
+export function IconLive({ className = "h-[22px] w-[22px]" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+      <path d="M3 12h4l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

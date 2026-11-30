@@ -70,3 +70,12 @@ body {
 .workflow-spinner {
   animation: workflow-spin 0.75s linear infinite;
 }
+
+/* Live observability console */
+@keyframes cloudify-root-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+}
+.cloudify-root-pulse {
+  animation: cloudify-root-pulse 1.6s ease-in-out infinite;
+}

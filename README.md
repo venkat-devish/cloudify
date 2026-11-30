@@ -8,6 +8,7 @@
 
 ## Workflow overview
 
+
 <p align="center">
   <img src="docs/cloudify-workflow-pipeline.svg" alt="Cloudify five-step workflow: architecture input, analysis, validation, Terraform generation, GitHub delivery" width="100%"/>
 </p>
@@ -104,4 +105,7 @@ Codegen is **deterministic**: every node in your diagram becomes Terraform for i
 - Wizard: preview + copy HCL only
 - GitHub PR: Actions **init**, **validate**, **plan**
 - After merge to `main`: **plan** + **apply** (environment approval)
+
+## Observability
+<img width="1918" height="1078" alt="IMG_8072" src="https://github.com/user-attachments/assets/04132d56-2181-4f08-bbd1-e12fd71a6cf2" />
 

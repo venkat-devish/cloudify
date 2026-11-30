@@ -8,11 +8,31 @@
 
 ## Workflow overview
 
+
 <p align="center">
   <img src="docs/cloudify-workflow-pipeline.svg" alt="Cloudify five-step workflow: architecture input, analysis, validation, Terraform generation, GitHub delivery" width="100%"/>
 </p>
 
 *Pitch-style pipeline (SVG). Export as PNG: open the file in a browser → Save, or use `rsvg-convert` / Figma.*
+
+## Live observability: build and monitor in one place
+
+Infrastructure is usually designed in one tool and monitored in another. Cloudify already knows the architecture graph, so the same
+diagram you draw becomes the live view of the running system, and the graph is used to explain incidents.
+
+<p align="center"><img src="docs/observe-live.png" alt="Live observability console during a DynamoDB throttling incident: root cause, blast radius and suggested fix" width="100%"/></p>
+
+Open **`/observe`** (sidebar → *Live observability*, or **Observe live** in the editor). It runs entirely in the browser on the Vercel demo.
+
+| Idea | How it works |
+|------|--------------|
+| **The diagram is the dashboard** | Every node shows health, its key metric with a sparkline against its alert threshold, and secondary metrics. Edges show live throughput and turn red along the failing path. A KPI strip tracks requests, error rate, p99 latency, SLO error budget with burn rate, and monitor counts. |
+| **Monitors derived from the graph** | Each resource type gets sensible monitors (Lambda errors/throttles/duration, SQS backlog and message age, DynamoDB throttles, API 5xx and latency, ...). Every SQS → Lambda edge also gets a composite that only fires when the backlog *and* its consumer fail together, so one alert names the culprit instead of two alerts naming symptoms. |
+| **Inject failure** | Chaos scenarios: Lambda throttling, poison-message retry storm, cold-start latency, DynamoDB throttling. Traffic flows along the edges: queues build backlog when consumers slow down, synchronous callers inherit downstream errors, and async boundaries absorb them. |
+| **Graph-based root cause** | When monitors fire, unhealthy resources are ranked by how many other alerts they explain through the graph and by which went unhealthy first. The panel shows the probable root cause, evidence, blast radius and customer-facing impact. |
+| **Apply fix** | The suggested fix (for example raising Lambda reserved concurrency or adding a dead-letter queue) is applied to the diagram, the monitors recover, and the incident closes with detect / mitigate / recover times. |
+
+Telemetry is simulated (deterministic, seeded) so the demo works without a cloud account. Code: [`apps/web/src/lib/observability`](apps/web/src/lib/observability).
 
 ## Deploy
 
@@ -72,7 +92,8 @@ With no keys and no local Ollama, image upload returns a **sample topology** so 
 
 - **Drag** resources from the left palette onto the canvas.
 - Connect **right handle → left handle** between nodes.
-- Landing **sidebar**: navigate to Monitoring, Advisor, or Billing pages (sample topology + billing usage chart mock).
+- Landing **sidebar**: navigate to Live observability, Monitoring, Advisor, or Billing pages (sample topology + billing usage chart mock).
+- **Observe live** in the editor opens the current diagram in the live observability console.
 - Editor opens with an empty canvas (diagrams are not auto-saved to the browser).
 
 ## API highlights
@@ -104,4 +125,7 @@ Codegen is **deterministic**: every node in your diagram becomes Terraform for i
 - Wizard: preview + copy HCL only
 - GitHub PR: Actions **init**, **validate**, **plan**
 - After merge to `main`: **plan** + **apply** (environment approval)
+
+## Observability
+<img width="1918" height="1078" alt="IMG_8072" src="https://github.com/user-attachments/assets/04132d56-2181-4f08-bbd1-e12fd71a6cf2" />
 

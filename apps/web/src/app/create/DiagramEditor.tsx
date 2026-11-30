@@ -28,6 +28,7 @@ import { DiagramHistory } from "@/lib/diagram-history";
 import { useSearchParams } from "next/navigation";
 import { copyToClipboard } from "@/lib/copy-to-clipboard";
 import { createSession } from "@/lib/api";
+import { OBSERVE_STORAGE_KEY } from "@/lib/observability/constants";
 import { connectionErrorMessage, inferEdgeKind, normalizeConnection } from "@/lib/edges";
 import type { AwsResourceType, Topology, TopologyEdge, TopologyNode } from "@/lib/types";
 
@@ -273,6 +274,15 @@ function DiagramEditorInner() {
     };
   };
 
+  const observeLive = () => {
+    try {
+      sessionStorage.setItem(OBSERVE_STORAGE_KEY, JSON.stringify(buildTopology()));
+    } catch {
+      /* private mode: the console falls back to the sample stack */
+    }
+    router.push("/observe?source=editor");
+  };
+
   const continueToWizard = async () => {
     setBusy(true);
     setError(null);
@@ -388,9 +398,19 @@ function DiagramEditorInner() {
         </button>
         <button
           type="button"
+          disabled={nodes.length === 0}
+          onClick={observeLive}
+          title="Simulate production telemetry and monitors for this diagram"
+          className="ml-auto flex items-center gap-2 rounded-lg border-2 border-emerald-600 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-900 disabled:opacity-40"
+        >
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+          Observe live
+        </button>
+        <button
+          type="button"
           disabled={busy || nodes.length === 0}
           onClick={continueToWizard}
-          className="ml-auto rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow disabled:opacity-40"
+          className=" rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow disabled:opacity-40"
         >
           {busy ? "Creating session…" : "Continue to wizard"}
         </button>

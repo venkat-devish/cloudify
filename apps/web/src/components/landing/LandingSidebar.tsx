@@ -11,6 +11,7 @@ import {
   IconEditor,
   IconHome,
   IconImport,
+  IconLive,
   IconMonitoring,
   IconOnCall,
 } from "./SidebarIcons";
@@ -18,7 +19,7 @@ import {
 const STORAGE_KEY = "cloudify:sidebar-collapsed";
 
 function isCanvasRoute(path: string) {
-  return path === "/create" || path === "/upload";
+  return path === "/create" || path === "/upload" || path === "/observe";
 }
 
 const WORKSPACE = [
@@ -37,7 +38,8 @@ const WORKSPACE = [
 ] as const;
 
 const OPERATIONS = [
-  { href: "/operations/on-call", label: "On-call alerts", Icon: IconOnCall, highlight: true },
+  { href: "/observe", label: "Live observability", Icon: IconLive, highlight: true },
+  { href: "/operations/on-call", label: "On-call alerts", Icon: IconOnCall },
   { href: "/operations/monitoring", label: "Monitoring setup", Icon: IconMonitoring },
   { href: "/operations/advisor", label: "Architecture advisor", Icon: IconAdvisor },
   { href: "/operations/billing", label: "Billing & usage", Icon: IconBilling },
